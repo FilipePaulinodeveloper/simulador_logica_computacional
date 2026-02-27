@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+    <body class="bg-gray-100">   
+
+        <div id="app" class="min-h-screen">
+
+            <!-- HEADER -->
+            <header class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white p-6 shadow-lg ">
+                <div class="max-w-6xl mx-auto flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold">Simulador de Lógica Computacional</h1>
+                        <p class="text-sm opacity-80">Simulador Digital</p>
+                    </div>
+
+                </div>
+            </header>
+
+
+            <!-- CONTEÚDO -->
+            <main class="max-w-6xl mx-auto p-8 grid md:grid-cols-2 gap-8">
+
+                <!-- CARD ESQUERDO -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+
+                    <h2 class="text-lg font-semibold text-gray-700 mb-6">
+                        Valores Para Simular Logica Computacional
+                    </h2>
+
+                    <div class="space-y-4">
+
+                        <input v-model="valorA" type="number" placeholder="Valor A"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+
+                        <input v-model="valorB" type="number" placeholder="Valor B"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+
+                        <button @click="adicionar"
+                            class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                            Simular
+                        </button>
+
+                    </div>
+                </div>                
+                <!-- CARD DIREITO - TABELA -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-semibold text-gray-700">
+                            Lista de Conversões
+                        </h2>
+                    
+                    </div>
+
+                    <div class="overflow-x-auto">
+
+                        <table class="min-w-full text-sm text-left">
+
+                            <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                                <tr>
+                                    <th class="px-4 py-3">Valor A</th>
+                                    <th class="px-4 py-3">Valor Binário A</th>
+                                    <th class="px-4 py-3">Valor B</th>
+                                    <th class="px-4 py-3">Valor Binário B</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr v-for="(item, index) in conversoes" :key="index"
+                                    class="border-b hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 font-medium text-gray-700">
+                                        {{ item.valorA }}
+                                    </td>
+
+                                    <td class="px-4 py-3 text-indigo-600 font-semibold tracking-wider">
+                                        {{ item.binA }}
+                                    </td>
+
+                                    <td class="px-4 py-3 font-medium text-gray-700">
+                                        {{ item.valorB }}
+                                    </td>
+
+                                    <td class="px-4 py-3 text-purple-600 font-semibold tracking-wider">
+                                        {{ item.binB }}
+                                    </td>
+                                </tr>
+
+                                <tr v-if="conversoes.length === 0">
+                                    <td colspan="4" class="text-center py-8 text-gray-400">
+                                        Nenhuma conversão realizada.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </main>
+
+            <main class="max-w-6xl mx-auto p-8 grid md:grid-cols-12 gap-8">
+                
+
+                <div class="bg-white col-span-12 p-6 rounded-2xl shadow-md">
+ 
+                     <div class="mb-6">
+                         <h2 class="text-lg font-semibold text-gray-700">
+                             Resultados lógicos em binário e decimal.
+                         </h2> 
+                        
+                     </div>
+ 
+                     <div class="overflow-x-auto">
+ 
+                         <table class="min-w-full text-sm text-left">
+ 
+                             <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                                 <tr>
+                                     <th class="px-4 py-3">Valor A</th>
+                                     <th class="px-4 py-3">Valor B</th>
+                                     <th class="px-4 py-3">Operação</th>
+                                     <th class="px-4 py-3">Decimal</th>
+                                     <th class="px-4 py-3">Binário</th>
+                                     
+                                 </tr>
+                             </thead>
+ 
+                             <tbody>
+ 
+                                 <tr v-for="(item, index) in resultadosLogicos" :key="index"
+                                     class="border-b hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 font-medium text-gray-700">
+                                        {{ item.valorA }}
+                                    </td>
+                                    <td class="px-4 py-3 font-medium text-gray-700">
+                                        {{ item.valorB }}
+                                    </td>
+                                     <td class="px-4 py-3 font-medium text-gray-700">
+                                         {{ item.operacao }}
+                                     </td>
+ 
+                                     <td class="px-4 py-3 text-indigo-600 font-semibold tracking-wider">
+                                         {{ item.decimal }}
+                                     </td>
+ 
+                                     <td class="px-4 py-3 font-medium text-gray-700">
+                                         {{ item.binario }}
+                                     </td> 
+                                    
+                                 </tr>
+ 
+                                 <tr v-if="resultadosLogicos.length === 0">
+                                     <td colspan="4" class="text-center py-8 text-gray-400">
+                                         Nenhuma Resultado Lógico foi gerado.
+                                     </td>
+                                 </tr>
+ 
+                             </tbody>
+ 
+                         </table>
+ 
+                     </div>
+                 
+                </div>
+                  <div class="bg-white col-span-12 p-6 rounded-2xl shadow-md">
+ 
+                     <div class="flex justify-between items-center mb-6">
+                         <h2 class="text-lg font-semibold text-gray-700">
+                             Tabela Verdade em Binario
+                         </h2>
+ 
+                        
+                     </div>
+ 
+                     <div class="overflow-x-auto">
+ 
+                         <table class="min-w-full text-sm text-left">
+ 
+                             <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                                 <tr>
+                                     <th class="px-4 py-3">Valor A</th>
+                                     <th class="px-4 py-3">Valor B</th>
+                                     <th class="px-4 py-3">Valor Binário A</th>
+                                        <th class="px-4 py-3">Valor Binário B</th>
+                                     <th class="px-4 py-3">AND</th>
+                                     <th class="px-4 py-3">OR</th>
+                                    <th class="px-4 py-3">XOR</th>
+                                    <th class="px-4 py-3">NOT A</th>
+                                        
+                                 </tr>
+                             </thead>
+ 
+                             <tbody>
+ 
+                                 <tr v-for="(item, index) in tabelaVerdade" :key="index"
+                                     class="border-b hover:bg-gray-50 transition">
+                                     <td class="px-4 py-3 font-medium text-gray-700">
+                                         {{ item.valorA }}
+                                     </td>
+
+                                    <td class="px-4 py-3 font-medium text-gray-700">
+                                         {{ item.valorB }}
+                                     </td>
+                                     <td class="px-4 py-3 font-medium text-gray-700" :class="item.valorBinarioA == 1 ? 'text-green-600' : 'text-red-600'">
+                                         {{ item.valorBinarioA }}
+                                     </td>
+                                    
+                                     <td class="px-4 py-3 font-medium text-gray-700" :class="item.valorBinarioB == 1 ? 'text-green-600' : 'text-red-600'">
+                                         {{ item.valorBinarioB }}
+                                     </td>
+
+                                     <td class="px-4 py-3 text-indigo-600 font-semibold tracking-wider" :class="item.valorAnd == 1 ? 'text-green-600' : 'text-red-600'">
+                                         {{ item.valorAnd }}
+                                     </td> 
+ 
+                                     <td class="px-4 py-3 text-purple-600 font-semibold tracking-wider" :class="item.valorOr == 1 ? 'text-green-600' : 'text-red-600'">
+                                         {{ item.valorOr}}
+                                     </td>
+
+                                     <td class="px-4 py-3 text-purple-600 font-semibold tracking-wider" :class="item.valorXor == 1 ? 'text-green-600' : 'text-red-600'">
+                                    {{ item.valorXor }}
+                                     </td>
+
+                                     <td class="px-4 py-3 text-purple-600 font-semibold tracking-wider" :class="item.valorNotA == 1 ? 'text-green-600' : 'text-red-600'">
+                                        {{ item.valorNotA }}
+                                     </td>
+
+                                 </tr>
+ 
+                                 <tr v-if="tabelaVerdade.length === 0">
+                                     <td colspan="6" class="text-center py-8 text-gray-400">
+                                         Nenhuma tabela verdade gerada.
+                                     </td>
+                                 </tr>
+ 
+                             </tbody>
+ 
+                         </table>
+ 
+                     </div>
+                 
+                </div>
+            </main>
+
+        </div>
+
+        
+     <script src="app.js"></script>
+       
+           
+    </body>
+
+</html>
